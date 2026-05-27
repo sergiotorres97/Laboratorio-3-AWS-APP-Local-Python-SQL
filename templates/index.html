@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Flask AWS RDS</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin:40px;
+            background:#f4f4f4;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            width:600px;
+            margin:auto;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            color:#ff9900;
+        }
+
+        select, button{
+            padding:10px;
+            margin-top:10px;
+            width:100%;
+        }
+
+        .student-box{
+            margin-top:20px;
+            padding:20px;
+            background:#eef;
+            border-radius:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ message }}</h1>
+
+    <h3>Hora servidor MySQL</h3>
+
+    <p>{{ time }}</p>
+
+    <hr>
+
+    <h2>Seleccionar estudiante</h2>
+
+    <form method="POST">
+
+        <select name="student_id">
+
+            {% for student in students %}
+
+                <option value="{{ student[0] }}">
+
+                    {{ student[1] }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+
+            Ver Informacion
+
+        </button>
+
+    </form>
+
+    {% if selected_student %}
+
+    <div class="student-box">
+
+        <h2>Informacion del estudiante</h2>
+
+        <p><strong>ID:</strong> {{ selected_student[0] }}</p>
+
+        <p><strong>Nombre:</strong> {{ selected_student[1] }}</p>
+
+        <p><strong>Email:</strong> {{ selected_student[2] }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
